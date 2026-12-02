@@ -30,7 +30,7 @@ overrides:
   tinypool@<2.1.2: ^2.1.2
   toml: 5.0.1
   vite@>=7 <7.3.7: ^7.3.7
-  ws@>=8.0.0 <8.21.0: ^8.21.0
+  ws@>=8.0.0 <8.23.0: ^8.23.0
   zod@>=4.0.0 <4.6.6: ^4.6.6
   hono@<4.13.16: ^4.13.16
   qs@<6.16.1: ^6.16.1
@@ -38,6 +38,8 @@ overrides:
   fast-xml-parser@>=5.0.0 <5.12.0: ^5.12.0
   postcss-selector-parser@>=7.0.0 <7.1.6: ^7.1.6
   moment@<2.31.0: ^2.31.0
+  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
+  ws@>=7.0.0 <7.5.14: ^7.5.14
 
 importers:
 
@@ -68,8 +70,8 @@ importers:
         specifier: ^5.84.1
         version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@upshiftfinance/sdk':
-        specifier: 1.5.0
-        version: 1.5.0(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.58.8(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76))(zod@3.25.76)
+        specifier: 1.6.0
+        version: 1.6.0(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.58.8(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76))(zod@3.25.76)
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -2478,8 +2480,8 @@ packages:
   '@types/yargs@17.0.35':
     resolution: {integrity: sha512-qUHkeCyQFxMXg79wQfTtfndEC+N9ZZg76HJftDJp+qH2tV7Gj4OJi7l+PiWwJ+pWtW8GwSmqsDj/oymhrTWXjg==}
 
-  '@upshiftfinance/sdk@1.5.0':
-    resolution: {integrity: sha512-EKkzmNixm77I1DPrRmI4Tru7YA53pEjxViSQzbKk1EdjcbgUwNOHdl9uKnz+5iEtSlsI9Ccb2S6DNVqVCkyzWg==}
+  '@upshiftfinance/sdk@1.6.0':
+    resolution: {integrity: sha512-SnBjS5Hos4Mk+22d6z8luWjFwXJGgwrEmEcCdBLovCGUILXELI5uVTxflrIQJWXUqY75Pv9QNIHxZ5+PMYHEXw==}
     peerDependencies:
       viem: ^2.0.0
     peerDependenciesMeta:
@@ -3679,17 +3681,17 @@ packages:
   isomorphic-ws@4.0.1:
     resolution: {integrity: sha512-BhBvN2MBpWTaSHdWRb/bwdZJ1WaehQ2L1KngkCkfLUGF0mAWAT1sQUQacEmQ0jXkFw/czDXPNQSL5u2/Krsz1w==}
     peerDependencies:
-      ws: ^8.21.0
+      ws: ^8.23.0
 
   isows@1.0.6:
     resolution: {integrity: sha512-lPHCayd40oW98/I0uvgaHKWCSvkzY27LjWLbtzOm64yQ+G3Q5npjjbdppU65iZXkK1Zt+kH9pfegli0AYfwYYw==}
     peerDependencies:
-      ws: ^8.21.0
+      ws: ^8.23.0
 
   isows@1.0.7:
     resolution: {integrity: sha512-I1fSfDCZL5P0v33sVqeTDSpcstAg/N+wF5HS033mogOVIp4B+oHC7oOCsA3axAbBSGTJ8QubbNmnIRN/h8U7hg==}
     peerDependencies:
-      ws: ^8.21.0
+      ws: ^8.23.0
 
   istanbul-lib-coverage@3.2.2:
     resolution: {integrity: sha512-O8dpsF+r0WV/8MNRKfnmrtCWhuKjxrq2w+jpzBL5UZKTi2LeVWnWOmWRxFlesJONmc+wLAGvKQZEOanko0LFTg==}
@@ -5069,30 +5071,6 @@ packages:
   ws@7.5.14:
     resolution: {integrity: sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==}
     engines: {node: '>=8.3.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: 6.0.6
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: 6.0.6
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
-  ws@8.21.3:
-    resolution: {integrity: sha512-201TZ/kPWxoPr/OKWjquZR1SWKXcvxdH+e1xrx89b3YbmzLMFCLfnaG1HFIgWzJOEWZ7MvpK++odZufgYR50Rw==}
-    engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
       utf-8-validate: 6.0.6
@@ -8385,7 +8363,7 @@ snapshots:
     dependencies:
       '@types/yargs-parser': 21.0.3
 
-  '@upshiftfinance/sdk@1.5.0(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.58.8(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76))(zod@3.25.76)':
+  '@upshiftfinance/sdk@1.6.0(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.58.8(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@3.25.76))(zod@3.25.76)':
     dependencies:
       '@coral-xyz/anchor': 0.32.1(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)
       '@mysten/sui': 2.39.1(typescript@5.9.3)
@@ -9639,7 +9617,7 @@ snapshots:
       '@socket.io/component-emitter': 3.1.2
       debug: 4.4.3
       engine.io-parser: 5.2.3
-      ws: 8.21.3(bufferutil@4.2.0)(utf-8-validate@6.0.6)
+      ws: 8.23.1(bufferutil@4.2.0)(utf-8-validate@6.0.6)
       xmlhttprequest-ssl: 2.1.2
     transitivePeerDependencies:
       - bufferutil
@@ -9764,7 +9742,7 @@ snapshots:
       '@types/node': 22.7.5
       aes-js: 4.0.0-beta.5
       tslib: 2.7.0
-      ws: 8.21.0(bufferutil@4.2.0)(utf-8-validate@6.0.6)
+      ws: 8.23.1(bufferutil@4.2.0)(utf-8-validate@6.0.6)
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
@@ -10095,9 +10073,9 @@ snapshots:
     dependencies:
       ws: 8.23.1(bufferutil@4.2.0)(utf-8-validate@6.0.6)
 
-  isows@1.0.7(ws@8.21.0(bufferutil@4.2.0)(utf-8-validate@6.0.6)):
+  isows@1.0.7(ws@8.23.1(bufferutil@4.2.0)(utf-8-validate@6.0.6)):
     dependencies:
-      ws: 8.21.0(bufferutil@4.2.0)(utf-8-validate@6.0.6)
+      ws: 8.23.1(bufferutil@4.2.0)(utf-8-validate@6.0.6)
 
   istanbul-lib-coverage@3.2.2: {}
 
@@ -11454,9 +11432,9 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.9.3)(zod@3.22.4)
-      isows: 1.0.7(ws@8.21.0(bufferutil@4.2.0)(utf-8-validate@6.0.6))
+      isows: 1.0.7(ws@8.23.1(bufferutil@4.2.0)(utf-8-validate@6.0.6))
       ox: 0.14.67(typescript@5.9.3)(zod@3.22.4)
-      ws: 8.21.0(bufferutil@4.2.0)(utf-8-validate@6.0.6)
+      ws: 8.23.1(bufferutil@4.2.0)(utf-8-validate@6.0.6)
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -11471,9 +11449,9 @@ snapshots:
       '@scure/bip32': 1.7.0
       '@scure/bip39': 1.6.0
       abitype: 1.2.3(typescript@5.9.3)(zod@3.25.76)
-      isows: 1.0.7(ws@8.21.0(bufferutil@4.2.0)(utf-8-validate@6.0.6))
+      isows: 1.0.7(ws@8.23.1(bufferutil@4.2.0)(utf-8-validate@6.0.6))
       ox: 0.14.67(typescript@5.9.3)(zod@3.25.76)
-      ws: 8.21.0(bufferutil@4.2.0)(utf-8-validate@6.0.6)
+      ws: 8.23.1(bufferutil@4.2.0)(utf-8-validate@6.0.6)
     optionalDependencies:
       typescript: 5.9.3
     transitivePeerDependencies:
@@ -11679,16 +11657,6 @@ snapshots:
   wrappy@1.0.2: {}
 
   ws@7.5.14(bufferutil@4.2.0)(utf-8-validate@6.0.6):
-    optionalDependencies:
-      bufferutil: 4.2.0
-      utf-8-validate: 6.0.6
-
-  ws@8.21.0(bufferutil@4.2.0)(utf-8-validate@6.0.6):
-    optionalDependencies:
-      bufferutil: 4.2.0
-      utf-8-validate: 6.0.6
-
-  ws@8.21.3(bufferutil@4.2.0)(utf-8-validate@6.0.6):
     optionalDependencies:
       bufferutil: 4.2.0
       utf-8-validate: 6.0.6
