@@ -70,8 +70,8 @@ importers:
         specifier: ^5.84.1
         version: 5.108.4(@types/react@19.3.3)(react@19.3.1)
       '@upshiftfinance/sdk':
-        specifier: 1.6.1
-        version: 1.6.1(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.58.8(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@4.6.7))(zod@4.6.7)
+        specifier: 1.6.2
+        version: 1.6.2(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.58.8(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@4.6.7))(zod@4.6.7)
       react:
         specifier: ^19.2.0
         version: 19.3.1
@@ -2480,8 +2480,8 @@ packages:
   '@types/yargs@17.0.35':
     resolution: {integrity: sha512-qUHkeCyQFxMXg79wQfTtfndEC+N9ZZg76HJftDJp+qH2tV7Gj4OJi7l+PiWwJ+pWtW8GwSmqsDj/oymhrTWXjg==}
 
-  '@upshiftfinance/sdk@1.6.1':
-    resolution: {integrity: sha512-E1bgsDr8ktJRp/5slzJLOg5qH5fDDnl9nicoGhRPm4by+flBShRwC8edhsrdlqMYyTyy/5Loxd1L0PnFgikbSQ==}
+  '@upshiftfinance/sdk@1.6.2':
+    resolution: {integrity: sha512-Eiai1pCePifuWFhJmjna6KLOO1mRLDPdSsSyHQ81ad9luz3OLNDHG+nZdTscNP44rzLuxlV2TnU1WXIFKJDAsQ==}
     peerDependencies:
       viem: ^2.0.0
     peerDependenciesMeta:
@@ -8363,7 +8363,7 @@ snapshots:
     dependencies:
       '@types/yargs-parser': 21.0.3
 
-  '@upshiftfinance/sdk@1.6.1(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.58.8(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@4.6.7))(zod@4.6.7)':
+  '@upshiftfinance/sdk@1.6.2(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@5.9.3)(utf-8-validate@6.0.6)(viem@2.58.8(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)(zod@4.6.7))(zod@4.6.7)':
     dependencies:
       '@coral-xyz/anchor': 0.32.1(bufferutil@4.2.0)(typescript@5.9.3)(utf-8-validate@6.0.6)
       '@mysten/sui': 2.39.1(typescript@5.9.3)
