@@ -11,6 +11,8 @@ describe('matchRoute', () => {
     ['/vaults', 'vaults'],
     ['/vaults/', 'vaults'],
     ['/vaults//', 'vaults'],
+    ['/borrow-mode', 'borrow-mode'],
+    ['/borrow-mode/', 'borrow-mode'],
     ['/nope', 'not-found'],
     ['/vaults/ethereum', 'not-found'],
     ['/VAULTS', 'not-found'],

@@ -3,6 +3,7 @@ import { App } from './App';
 import { Layout } from './components/Layout';
 import { IntegrateLanding } from './pages/IntegrateLanding';
 import { vaultTarget } from './integrate/paths';
+import { BorrowModePage } from './pages/BorrowModePage';
 import { IntegratePage } from './pages/IntegratePage';
 import { Link, type Route, matchRoute, usePathname } from './router';
 
@@ -13,6 +14,7 @@ const TITLES: Record<Route['name'], string> = {
   vaults: `Vaults · ${SITE}`,
   vault: `Vault · ${SITE}`,
   integrate: `Integrate a vault · ${SITE}`,
+  'borrow-mode': `Borrow Mode · ${SITE}`,
   'not-found': `Page not found · ${SITE}`,
 };
 
@@ -64,6 +66,7 @@ export function Root() {
           address={route.address}
         />
       ) : null}
+      {route.name === 'borrow-mode' ? <BorrowModePage /> : null}
       {route.name === 'not-found' ? <NotFound pathname={pathname} /> : null}
     </Layout>
   );

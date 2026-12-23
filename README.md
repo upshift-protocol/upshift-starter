@@ -40,6 +40,8 @@ Every variable is optional.
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `VITE_RPC_ETHEREUM` | `https://ethereum-rpc.publicnode.com` | Ethereum mainnet JSON-RPC |
+| `VITE_BORROW_ADAPTER` | none | Borrow Mode adapter that `/borrow-mode` reads. Without it the page asks for one. |
+| `VITE_BORROW_FROM_BLOCK` | `0` | Block the adapter was deployed at; its markets are read from its logs from there. |
 | `VITE_RPC_SOLANA` | `https://solana-rpc.publicnode.com` | Solana mainnet JSON-RPC. The default serves vault reads only: it rejects `getTokenAccountsByOwner`, which the SDK uses for Solana balances and deposits. Set a keyed RPC (Helius, Alchemy, QuickNode) restricted to your origin. `api.mainnet-beta.solana.com` returns 403 to browser origins. |
 
 ## Layout
@@ -47,7 +49,7 @@ Every variable is optional.
 ```text
 src/
 ├── snippets/               copy-paste pair per chain (see What to copy)
-│   ├── evm/                upshift-vault.ts, UpshiftVault.tsx
+│   ├── evm/                upshift-vault.ts, UpshiftVault.tsx; borrow-mode.ts, BorrowMode.tsx
 │   ├── solana/             upshift-vault.ts, UpshiftVault.tsx
 │   └── stellar/            upshift-vault.ts, UpshiftVault.tsx
 ├── integration/            full integration, copy this directory
@@ -124,6 +126,16 @@ The package is CommonJS. Vite's dev server and its production build expose the d
 4. Native XLM: Max is capped at the spendable balance (reserve, subentries, sponsorship, liabilities, fee buffer). Offering the full balance reverts with `Error(Contract, #10)`.
 5. Withdraw reads `getUserPosition` first and refuses while `decimalsFromFallback` is true. Share decimals can be asset decimals plus a vault offset (13 for earnUSDC).
 6. An `AugustSDKError` with `context.resultCode === 'txBadSeq'` is rebuilt and resubmitted once. An `AugustTimeoutError` means the outcome is unknown, so the UI links the explorer instead of saying failed.
+
+### Borrow Mode (`snippets/evm/borrow-mode.ts`, beta)
+
+`/borrow-mode` lists a Borrow Mode program's markets and reads one borrower's position. Set `PROGRAM` (adapter and deployment block) at the top of `borrow-mode.ts`, or `VITE_BORROW_ADAPTER` and `VITE_BORROW_FROM_BLOCK` for this site.
+
+1. The borrow module is `@beta`, so the SDK's root types leave it out. Import it from `@upshiftfinance/sdk/lib/modules/borrow/index`; `createProvider` comes from the root.
+2. `getBorrowMarkets` reads the adapter's markets from its logs, from the deployment block. Removed markets come back with `listed: false`; repay and withdraw stay open on them.
+3. `getMorphoMarket` gives the tokens and the LLTV. The highest LTV a borrower can reach is the LLTV times the market's guard (`ltvGuard`, on a 1e6 scale).
+4. `getBorrowPosition` returns token amounts as `bigint`, the APR and health factor in WAD. A `null` health factor with debt means it could not be read, not that it is safe.
+5. The borrower calls (`getBorrowSetupCalls`, `getDepositCollateralCalls`, `getBorrowCalls`, `getRepayCalls`, `getWithdrawCollateralCalls`, `sendBorrowCalls`) are in the same module; this example only reads. See [Borrow Mode](https://docs.upshift.finance/sdk/borrow-mode).
 
 ### Hardening left out on purpose
 

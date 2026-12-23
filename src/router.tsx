@@ -12,6 +12,7 @@ export type Route =
   | { name: 'vaults' }
   | { name: 'vault'; chain: string; address: string }
   | { name: 'integrate'; chain: ChainSlug; address: string }
+  | { name: 'borrow-mode' }
   | { name: 'not-found' };
 
 const NAVIGATE_EVENT = 'starter:navigate';
@@ -25,6 +26,7 @@ export function matchRoute(pathname: string): Route {
   const path = pathname.replace(/\/+$/, '') || '/';
   if (path === '/') return { name: 'home' };
   if (path === '/vaults') return { name: 'vaults' };
+  if (path === '/borrow-mode') return { name: 'borrow-mode' };
   const [, chain = '', address = ''] = path.match(INTEGRATE_PATH) ?? [];
   if (isChainSlug(chain)) return { name: 'integrate', chain, address };
   const [, segment = '', vault = ''] = path.match(VAULT_PATH) ?? [];
